@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gulf Coast D2E Solutions | Discipline to Excellence</title>
+  <meta name="description" content="Operational and management consulting for organizations that need practical discipline, clearer workflows, and reliable execution. Based in Corpus Christi, serving the Texas Gulf Coast and beyond." />
+  <meta name="theme-color" content="#0D1B2A" />
+  <link rel="icon" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0D1B2A",
+            panel: "#132536",
+            teal: "#00808A",
+            steel: "#94A3B8",
+            ink: "#FFFFFF",
+            amber: "#E8A317",
+          },
+          fontFamily: {
+            sans: ['"Source Sans 3"', '"Segoe UI"', "sans-serif"],
+            display: ['"Barlow Condensed"', '"Arial Narrow"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    body { background: #0D1B2A; color: #fff; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid #00808A; outline-offset: 3px; }
+    .safe-pad {
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+    }
+    .page-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 30%, black 10%, transparent 72%);
+      animation: cad-scroll 70s linear infinite;
+    }
+    .hero-stage { position: absolute; inset: 0; overflow: hidden; }
+    .hero-photo {
+      position: absolute; top: -8%; left: -6%; width: 114%; height: 116%;
+      max-width: none; object-fit: cover; transform-origin: 62% 42%;
+      animation: kenburns 48s ease-in-out infinite alternate;
+    }
+    .hero-cad {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 78%);
+      animation: cad-scroll 32s linear infinite;
+    }
+    .hero-vignette {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(13,27,42,0.72) 0%, rgba(13,27,42,0.82) 46%, rgba(13,27,42,0.94) 100%);
+    }
+    .hero-copy { text-shadow: 0 1px 18px rgba(13, 27, 42, 0.65); }
+    .steam {
+      position: absolute; width: 7rem; height: 14rem;
+      background: radial-gradient(ellipse at center, rgba(226,232,240,0.28), transparent 68%);
+      filter: blur(6px); animation: steam-rise 16s linear infinite;
+    }
+    .steam-a { left: 18%; bottom: 18%; }
+    .steam-b { left: 46%; bottom: 22%; animation-delay: -6s; animation-duration: 19s; }
+    .steam-c { left: 68%; bottom: 16%; animation-delay: -11s; animation-duration: 21s; }
+    .beacon {
+      position: absolute; width: 0.4rem; height: 0.4rem; border-radius: 999px;
+      animation: beacon-pulse 3.4s ease-in-out infinite;
+    }
+    .beacon-amber { background: #E8A317; box-shadow: 0 0 12px 4px rgba(232,163,23,0.75); }
+    .beacon-teal { background: #3ec8d0; box-shadow: 0 0 12px 4px rgba(0,128,138,0.85); }
+    .b1 { top: 46%; left: 14%; } .b2 { top: 38%; left: 28%; animation-delay: .6s; }
+    .b3 { top: 42%; left: 41%; animation-delay: 1.2s; } .b4 { top: 34%; left: 57%; animation-delay: .4s; }
+    .b5 { top: 40%; left: 73%; animation-delay: 1.7s; } .b6 { top: 28%; left: 86%; animation-delay: .9s; }
+    .b7 { top: 52%; left: 63%; animation-delay: 2.1s; }
+    .tap { transition: scale 150ms ease-out, background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+    .tap:active:not(:disabled) { scale: 0.96; }
+    .logo-fallback {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #00808A; color: #fff; font-family: "Barlow Condensed", sans-serif;
+      font-weight: 600; letter-spacing: 0.04em;
+    }
+    @keyframes kenburns {
+      from { transform: scale(1.04) translate3d(0,0,0); }
+      to { transform: scale(1.14) translate3d(-2.2%, -1.4%, 0); }
+    }
+    @keyframes cad-scroll { from { background-position: 0 0; } to { background-position: 72px 144px; } }
+    @keyframes steam-rise {
+      0% { transform: translateY(24px) scaleX(1); opacity: 0; }
+      18% { opacity: 0.7; }
+      100% { transform: translateY(-220px) scaleX(1.45); opacity: 0; }
+    }
+    @keyframes beacon-pulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @media (min-width: 64rem) {
+      .hero-vignette {
+        background:
+          linear-gradient(90deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.8) 46%, rgba(13,27,42,0.42) 100%),
+          linear-gradient(180deg, rgba(13,27,42,0.5) 0%, rgba(13,27,42,0.62) 48%, rgba(13,27,42,0.92) 100%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .page-grid, .hero-photo, .hero-cad, .steam, .beacon { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-navy font-sans text-ink">
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="sticky top-0 z-50 border-b border-steel/20 bg-navy/90 backdrop-blur-md">
+    <div class="safe-pad mx-auto flex max-w-6xl items-center justify-between gap-3 py-3">
+      <a href="#top" class="flex min-w-0 items-center gap-3">
+        <img src="./logo.png" alt="" width="64" height="64" class="logo h-14 w-14 shrink-0 object-contain" />
+        <span class="font-display leading-none tracking-wide text-ink">
+          <span class="block text-lg sm:text-xl">GULF COAST</span>
+          <span class="block text-sm tracking-widest text-teal sm:text-base">D2E SOLUTIONS</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <a href="#services" class="text-sm font-medium tracking-wide text-steel transition-colors duration-200 hover:text-ink">Services</a>
+        <a href="#approach" class="text-sm font-medium tracking-wide text-steel transition-colors duration-200 hover:text-ink">Approach</a>
+        <a href="#about" class="text-sm font-medium tracking-wide text-steel transition-colors duration-200 hover:text-ink">About</a>
+        <a href="#contact" class="text-sm font-medium tracking-wide text-steel transition-colors duration-200 hover:text-ink">Contact</a>
+        <a href="#contact" class="tap inline-flex min-h-11 items-center bg-teal px-4 text-sm font-semibold tracking-wide text-ink">Request Consultation</a>
+      </nav>
+      <button type="button" id="menu-btn" class="tap inline-flex h-11 w-11 items-center justify-center border border-steel/30 text-ink lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="mobile-nav" class="hidden border-t border-steel/20 bg-navy lg:hidden">
+      <nav class="safe-pad mx-auto flex max-w-6xl flex-col gap-1 py-3" aria-label="Mobile">
+        <a href="#services" class="nav-link flex min-h-11 items-center text-base text-ink">Services</a>
+        <a href="#approach" class="nav-link flex min-h-11 items-center text-base text-ink">Approach</a>
+        <a href="#about" class="nav-link flex min-h-11 items-center text-base text-ink">About</a>
+        <a href="#contact" class="nav-link flex min-h-11 items-center text-base text-ink">Contact</a>
+        <a href="#contact" class="nav-link tap mt-1 inline-flex min-h-11 items-center justify-center bg-teal px-4 text-sm font-semibold text-ink">Request Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <section class="relative flex min-h-svh items-end">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="steam steam-a"></div>
+        <div class="steam steam-b"></div>
+        <div class="steam steam-c"></div>
+        <span class="beacon beacon-amber b1"></span>
+        <span class="beacon beacon-teal b2"></span>
+        <span class="beacon beacon-amber b3"></span>
+        <span class="beacon beacon-teal b4"></span>
+        <span class="beacon beacon-amber b5"></span>
+        <span class="beacon beacon-amber b6"></span>
+        <span class="beacon beacon-teal b7"></span>
+        <div class="hero-cad"></div>
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="safe-pad relative z-10 mx-auto w-full max-w-6xl pb-16 pt-28 sm:pb-24">
+        <div class="hero-copy max-w-3xl">
+          <p class="inline-flex max-w-full items-center border border-teal/50 bg-navy/55 px-3 py-1.5 font-display text-xs tracking-widest text-teal sm:text-sm">TEXAS GULF COAST • OPERATIONAL & MANAGEMENT CONSULTING</p>
+          <h1 class="mt-6 font-display text-4xl font-semibold leading-none text-ink sm:text-6xl lg:text-7xl">Translating Operational Discipline Into Measurable Excellence</h1>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-steel sm:text-lg">Practical, field-tested consulting built on 26+ years of high-hazard refining, chemical manufacturing, and complex operations leadership—helping organizations across any industry solve tough problems, streamline workflows, and execute reliably.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#contact" class="tap inline-flex min-h-12 items-center justify-center bg-teal px-5 text-sm font-semibold tracking-wide text-ink">Schedule a Consultation</a>
+            <a href="#services" class="tap inline-flex min-h-12 items-center justify-center border border-steel/50 bg-navy/40 px-5 text-sm font-semibold tracking-wide text-ink">Explore Core Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="safe-pad mx-auto max-w-6xl">
+        <p class="font-display text-sm tracking-widest text-teal">01 — SERVICES</p>
+        <h2 class="mt-3 max-w-xl font-display text-4xl font-semibold text-ink sm:text-5xl">Core services</h2>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-steel">Four practices. One standard: the operation gets clearer, and the people running it can hold the line.</p>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2">
+          <article class="border border-steel/35 bg-panel p-6 transition-colors duration-200 hover:border-teal/70 sm:p-8">
+            <svg class="text-teal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+            <h3 class="mt-5 font-display text-2xl font-semibold leading-tight text-ink">Workflow & Operational Efficiency</h3>
+            <p class="mt-3 leading-relaxed text-steel">Eliminating systemic bottlenecks, streamlining handoffs, and optimizing day-to-day operational execution across teams and contractors.</p>
+          </article>
+          <article class="border border-steel/35 bg-panel p-6 transition-colors duration-200 hover:border-teal/70 sm:p-8">
+            <svg class="text-teal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+            <h3 class="mt-5 font-display text-2xl font-semibold leading-tight text-ink">Discipline to Excellence (D2E) Frameworks</h3>
+            <p class="mt-3 leading-relaxed text-steel">Building clear Standard Operating Procedures (SOPs), conduct of operations standards, and frontline accountability systems that actually stick.</p>
+          </article>
+          <article class="border border-steel/35 bg-panel p-6 transition-colors duration-200 hover:border-teal/70 sm:p-8">
+            <svg class="text-teal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <h3 class="mt-5 font-display text-2xl font-semibold leading-tight text-ink">Incident Investigation & Root Cause Analysis</h3>
+            <p class="mt-3 leading-relaxed text-steel">Leading objective, thorough investigations that uncover true systemic drivers rather than surface-level human error.</p>
+          </article>
+          <article class="border border-steel/35 bg-panel p-6 transition-colors duration-200 hover:border-teal/70 sm:p-8">
+            <svg class="text-teal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4M8 2v4M3 10h5"/><circle cx="18" cy="18" r="3"/><path d="M18 16.5V18l1 1"/></svg>
+            <h3 class="mt-5 font-display text-2xl font-semibold leading-tight text-ink">Turnaround & Project Readiness</h3>
+            <p class="mt-3 leading-relaxed text-steel">Pre-project planning, contractor alignment, and operational readiness reviews to prevent costly delays and execution setbacks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="scroll-mt-24 border-t border-steel/20 py-20 sm:py-28">
+      <div class="safe-pad mx-auto max-w-6xl">
+        <p class="font-display text-sm tracking-widest text-teal">02 — APPROACH</p>
+        <h2 class="mt-3 max-w-2xl font-display text-4xl font-semibold text-ink sm:text-5xl">The D2E difference</h2>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-steel">Why operators and leadership teams bring this work in when the stakes are real and the usual advice does not stick.</p>
+        <ol class="mt-10 grid gap-8 lg:grid-cols-3">
+          <li class="border-t-2 border-teal pt-5">
+            <p class="font-display text-3xl text-teal">01</p>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-ink">Practical problem-solving</h3>
+            <p class="mt-3 leading-relaxed text-steel">Complicated challenges get field-level judgment, not a recycled framework. The work starts with how the operation actually runs.</p>
+          </li>
+          <li class="border-t-2 border-teal pt-5">
+            <p class="font-display text-3xl text-teal">02</p>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-ink">Zero-fluff execution</h3>
+            <p class="mt-3 leading-relaxed text-steel">The deliverable is a system people can run: standards, handoffs, and accountability. Not a generic slide deck that dies in a folder.</p>
+          </li>
+          <li class="border-t-2 border-teal pt-5">
+            <p class="font-display text-3xl text-teal">03</p>
+            <h3 class="mt-3 font-display text-2xl font-semibold text-ink">Built for any industry</h3>
+            <p class="mt-3 leading-relaxed text-steel">Methods forged in high-hazard refining and chemical manufacturing travel. Support is based in Corpus Christi and reaches across the Texas Gulf Coast — and wherever the problem is.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="scroll-mt-24 border-t border-steel/20 py-20 sm:py-28">
+      <div class="safe-pad mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="font-display text-sm tracking-widest text-teal">03 — ABOUT</p>
+          <h2 class="mt-3 font-display text-4xl font-semibold text-ink sm:text-5xl">Discipline, carried from the unit to the organization</h2>
+          <p class="mt-5 text-lg leading-relaxed text-steel">Gulf Coast D2E Solutions LLC is an operational and management consulting practice based in Corpus Christi, Texas. The work rests on 26+ years of high-hazard refining, chemical manufacturing, and complex operations leadership.</p>
+          <p class="mt-4 leading-relaxed text-steel">The same standard applies in any industry: name the real constraint, install a system people will actually use, and stay with execution until it holds. From the Texas Gulf Coast outward, the brief is practical — not theatrical.</p>
+        </div>
+        <dl class="grid content-start gap-6 lg:col-span-5">
+          <div class="border-l-2 border-teal pl-5">
+            <dt class="font-display text-4xl text-ink">26+</dt>
+            <dd class="mt-1 text-steel">Years in high-hazard operations leadership</dd>
+          </div>
+          <div class="border-l-2 border-teal pl-5">
+            <dt class="font-display text-2xl text-ink">Any industry</dt>
+            <dd class="mt-1 text-steel">Refining discipline applied wherever workflows, contractors, or accountability break down</dd>
+          </div>
+          <div class="border-l-2 border-teal pl-5">
+            <dt class="font-display text-2xl text-ink">Corpus Christi</dt>
+            <dd class="mt-1 text-steel">Serving the Texas Gulf Coast, and clients beyond it</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" class="scroll-mt-24 border-t border-steel/20 py-20 sm:py-28">
+      <div class="safe-pad mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="font-display text-sm tracking-widest text-teal">04 — CONTACT</p>
+          <h2 class="mt-3 font-display text-4xl font-semibold text-ink sm:text-5xl">Request a consultation</h2>
+          <p class="mt-4 leading-relaxed text-steel">Describe the operational problem. A direct reply follows — no automated pitch sequence.</p>
+          <address class="mt-8 space-y-4 border border-steel/35 bg-panel p-6 not-italic">
+            <a href="mailto:John@gulfcoastd2e.com" class="flex min-h-11 items-center gap-3 break-all text-ink transition-colors duration-200 hover:text-teal">
+              <svg class="shrink-0 text-teal" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              John@gulfcoastd2e.com
+            </a>
+            <a href="tel:+13612908118" class="flex min-h-11 items-center gap-3 text-ink transition-colors duration-200 hover:text-teal">
+              <svg class="shrink-0 text-teal" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              (361) 290-8118
+            </a>
+            <p class="flex items-start gap-3 text-ink">
+              <svg class="mt-0.5 shrink-0 text-teal" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Corpus Christi, TX • Serving the Texas Gulf Coast
+            </p>
+          </address>
+        </div>
+
+        <form id="inquiry" class="space-y-4 border border-steel/35 bg-panel p-6 sm:p-8 lg:col-span-7" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="ec4069a9-2b24-4440-8576-fa42e31cb48e" />
+          <input type="hidden" name="subject" value="Consultation inquiry — Gulf Coast D2E Solutions" />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+          <div id="form-banner" role="status" aria-live="polite"></div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-steel">Full Name</span>
+              <input name="name" type="text" autocomplete="name" required class="min-h-12 w-full border border-steel/40 bg-navy px-3 text-ink" />
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-steel">Company / Organization</span>
+              <input name="company" type="text" autocomplete="organization" required class="min-h-12 w-full border border-steel/40 bg-navy px-3 text-ink" />
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-steel">Work Email</span>
+              <input name="email" type="email" autocomplete="email" required class="min-h-12 w-full border border-steel/40 bg-navy px-3 text-ink" />
+            </label>
+            <label class="block">
+              <span class="mb-2 block text-sm font-medium text-steel">Phone Number</span>
+              <input name="phone" type="tel" autocomplete="tel" required class="min-h-12 w-full border border-steel/40 bg-navy px-3 text-ink" />
+            </label>
+          </div>
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium text-steel">Area of Need</span>
+            <select name="need" required class="min-h-12 w-full border border-steel/40 bg-navy px-3 text-ink">
+              <option value="" selected disabled>Select an area</option>
+              <option>Workflow & Operational Efficiency</option>
+              <option>D2E Framework / SOPs</option>
+              <option>Incident Investigation & Root Cause Analysis</option>
+              <option>Turnaround & Project Readiness</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-sm font-medium text-steel">Project Details</span>
+            <textarea name="message" required rows="5" class="w-full border border-steel/40 bg-navy px-3 py-3 text-ink" placeholder="What is breaking down, and what does a good outcome look like?"></textarea>
+          </label>
+          <button id="submit-btn" type="submit" class="tap inline-flex min-h-12 w-full items-center justify-center bg-teal px-5 text-sm font-semibold tracking-wide text-ink disabled:opacity-60 sm:w-auto">Request Consultation</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-steel/20">
+    <div class="safe-pad mx-auto flex max-w-6xl flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3">
+        <img src="./logo.png" alt="" width="64" height="64" class="logo h-16 w-16 object-contain" />
+        <div>
+          <p class="font-display text-lg tracking-wide text-ink">Gulf Coast D2E Solutions LLC</p>
+          <p class="text-sm tracking-wide text-teal">Discipline to Excellence</p>
+        </div>
+      </div>
+      <div class="text-sm text-steel">
+        <p>© 2026 Gulf Coast D2E Solutions LLC. All Rights Reserved.</p>
+        <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          <a class="break-all text-ink hover:text-teal" href="mailto:John@gulfcoastd2e.com">John@gulfcoastd2e.com</a>
+          <a class="text-ink hover:text-teal" href="tel:+13612908118">(361) 290-8118</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll("img.logo").forEach(function (img) {
+      img.addEventListener("error", function () {
+        var mark = document.createElement("span");
+        mark.className = "logo-fallback " + img.className;
+        mark.textContent = "D2E";
+        mark.setAttribute("aria-hidden", "true");
+        img.replaceWith(mark);
+      });
+    });
+
+    var menuBtn = document.getElementById("menu-btn");
+    var mobileNav = document.getElementById("mobile-nav");
+    var iconOpen = document.getElementById("icon-open");
+    var iconClose = document.getElementById("icon-close");
+    menuBtn.addEventListener("click", function () {
+      var open = mobileNav.classList.toggle("hidden") === false;
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      iconOpen.classList.toggle("hidden", open);
+      iconClose.classList.toggle("hidden", !open);
+    });
+    document.querySelectorAll(".nav-link").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mobileNav.classList.add("hidden");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
+        iconOpen.classList.remove("hidden");
+        iconClose.classList.add("hidden");
+      });
+    });
+
+    var form = document.getElementById("inquiry");
+    var banner = document.getElementById("form-banner");
+    var submitBtn = document.getElementById("submit-btn");
+    function showBanner(kind, text) {
+      var tone = kind === "success"
+        ? "border border-teal bg-teal/15 px-4 py-3 text-ink"
+        : kind === "needs-key"
+          ? "border border-amber/60 bg-navy px-4 py-3 text-ink"
+          : "border border-steel/50 px-4 py-3 text-ink";
+      banner.innerHTML = '<p class="' + tone + '">' + text + "</p>";
+    }
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
+      var key = String(data.get("access_key") || "");
+      if (!key || key.indexOf("PASTE_YOUR_WEB3FORMS_KEY") !== -1) {
+        showBanner("needs-key", "This form posts to Web3Forms. Replace the access key placeholder to receive inquiries here. Until then, email or call — both go directly to the practice.");
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      })
+        .then(function (res) { return res.json().then(function (json) { return { res: res, json: json }; }); })
+        .then(function (result) {
+          if (result.res.ok && result.json.success) {
+            form.reset();
+            showBanner("success", "Request received. We will follow up at the email and phone you provided.");
+          } else {
+            showBanner("error", result.json.message || "The inquiry could not be sent. Email or call directly.");
+          }
+        })
+        .catch(function () {
+          showBanner("error", "Network error. Email or call directly and we will take it from there.");
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Request Consultation";
+        });
+    });
+  </script>
+</body>
+</html>
